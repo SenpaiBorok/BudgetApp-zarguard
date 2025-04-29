@@ -49,31 +49,27 @@ class DashboardFragment : Fragment(R.layout.fragment_dashboard) {
         }
 
         skipButton.setOnClickListener {
-            loadMainDashboard()
+            goToHome()
         }
     }
 
     private fun loadUserData(uid: String) {
         database.child(uid).addListenerForSingleValueEvent(object : ValueEventListener {
             override fun onDataChange(snapshot: DataSnapshot) {
-                if (snapshot.exists()) {
-                    val hasBudget = snapshot.hasChild("budget")
-                    val hasCategories = snapshot.hasChild("categories")
+                val hasBudget = snapshot.hasChild("budget")
+                val hasCategories = snapshot.hasChild("categories")
 
-                    if (!hasBudget || !hasCategories) {
-                        showBudgetSetup()
-                    } else {
-                        loadMainDashboard()
-                    }
-                } else {
+                if (!hasBudget || !hasCategories) {
                     showBudgetSetup()
+                } else {
+                    goToHome()
                 }
             }
 
             override fun onCancelled(error: DatabaseError) {
                 Log.e("DashboardFragment", "Database error: ${error.message}")
                 Toast.makeText(context, "Database error: ${error.message}", Toast.LENGTH_SHORT).show()
-                loadMainDashboard()
+                goToHome()
             }
         })
     }
@@ -88,41 +84,38 @@ class DashboardFragment : Fragment(R.layout.fragment_dashboard) {
         skipButton.visibility = View.VISIBLE
     }
 
-    private fun loadMainDashboard() {
-        greetingTextView.text = "Welcome Back!"
-
-        budgetEditText.visibility = View.GONE
-        categoriesLayout.visibility = View.GONE
-        addCategoryButton.visibility = View.GONE
-        saveBudgetButton.visibility = View.GONE
-        skipButton.visibility = View.GONE
-
-        // If you want, you can load and show the user's budget and categories here
-        // Later we will build a separate "home screen" for dashboard after setup
+    private fun goToHome() {
+        (activity as MainActivity).loadFragment(expense_list())
     }
 
     private fun addCategoryInputView() {
-        val container = LinearLayout(requireContext())
-        container.orientation = LinearLayout.HORIZONTAL
-        container.layoutParams = LinearLayout.LayoutParams(
-            LinearLayout.LayoutParams.MATCH_PARENT,
-            LinearLayout.LayoutParams.WRAP_CONTENT
-        )
-        container.weightSum = 2f
+        val container = LinearLayout(requireContext()).apply {
+            orientation = LinearLayout.HORIZONTAL
+            layoutParams = LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT,
+                LinearLayout.LayoutParams.WRAP_CONTENT
+            ).apply {
+                setMargins(0, 8, 0, 8)
+            }
+            weightSum = 2f
+        }
 
-        val nameEditText = EditText(requireContext())
-        nameEditText.hint = "Category Name"
-        nameEditText.layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
-        nameEditText.setBackgroundResource(android.R.drawable.edit_text)
-        nameEditText.setPadding(12, 12, 12, 12)
+        val nameEditText = EditText(requireContext()).apply {
+            hint = "Category Name"
+            layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
+            setBackgroundResource(android.R.drawable.edit_text)
+            setPadding(12, 12, 12, 12)
+        }
 
-        val limitEditText = EditText(requireContext())
-        limitEditText.hint = "Limit Amount"
-        limitEditText.inputType = android.text.InputType.TYPE_NUMBER_FLAG_DECIMAL
-        limitEditText.layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
-        limitEditText.setBackgroundResource(android.R.drawable.edit_text)
-        limitEditText.setPadding(12, 12, 12, 12)
-        (limitEditText.layoutParams as LinearLayout.LayoutParams).setMargins(8, 0, 0, 0)
+        val limitEditText = EditText(requireContext()).apply {
+            hint = "Limit Amount"
+            inputType = android.text.InputType.TYPE_NUMBER_FLAG_DECIMAL
+            layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f).apply {
+                setMargins(8, 0, 0, 0)
+            }
+            setBackgroundResource(android.R.drawable.edit_text)
+            setPadding(12, 12, 12, 12)
+        }
 
         container.addView(nameEditText)
         container.addView(limitEditText)
@@ -147,13 +140,12 @@ class DashboardFragment : Fragment(R.layout.fragment_dashboard) {
             return
         }
 
-        // Save to Firebase
         val userRef = database.child(uid)
         userRef.child("budget").setValue(budgetAmount)
         userRef.child("categories").setValue(categories)
             .addOnSuccessListener {
                 Toast.makeText(context, "Budget and Categories saved!", Toast.LENGTH_SHORT).show()
-                loadMainDashboard()
+                goToHome()
             }
             .addOnFailureListener { error ->
                 Toast.makeText(context, "Save failed: ${error.message}", Toast.LENGTH_SHORT).show()

@@ -2,15 +2,22 @@ package vcmsa.projects.zarguard
 
 import CategorySummary
 import android.os.Bundle
-import android.view.View
-import android.widget.TextView
 import androidx.fragment.app.Fragment
+import android.view.LayoutInflater
+import android.view.View
+import android.view.ViewGroup
+import android.widget.TextView
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.google.firebase.auth.FirebaseAuth
-import com.google.firebase.database.*
+import com.google.firebase.database.DataSnapshot
+import com.google.firebase.database.DatabaseError
+import com.google.firebase.database.DatabaseReference
+import com.google.firebase.database.FirebaseDatabase
+import com.google.firebase.database.ValueEventListener
 
-class ExpenseReportListFragment : Fragment(R.layout.fragment_expense_report_list) {
+
+class expense_list : Fragment(R.layout.fragment_expense_list) {
 
     private lateinit var auth: FirebaseAuth
     private lateinit var database: DatabaseReference

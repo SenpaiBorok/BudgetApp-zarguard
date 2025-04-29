@@ -1,120 +1,136 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:background="#FFFFFF"
-    android:orientation="vertical"
-    android:gravity="center_horizontal"
-    android:padding="24dp"
     android:layout_width="match_parent"
     android:layout_height="match_parent">
 
-    <!-- App Logo -->
-    <ImageView
-        android:id="@+id/logoImageView"
-        android:layout_width="111dp"
-        android:layout_height="80dp"
-        android:layout_marginTop="24dp"
-        android:layout_marginBottom="8dp"
-        android:src="@drawable/zarguard" />
-
-    <!-- App Name -->
-    <TextView
-        android:text="ZAR Guard"
-        android:textSize="22sp"
-        android:textStyle="bold"
-        android:textColor="#000000"
-        android:layout_marginBottom="16dp"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content" />
-
-    <!-- Main Heading -->
-    <TextView
-        android:text="Safe money through ZAR Guard"
-        android:textSize="16sp"
-        android:textStyle="bold"
-        android:textColor="#333333"
-        android:layout_marginBottom="12dp"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content" />
-
-    <!-- Create an Account -->
-    <TextView
-        android:text="Create an account"
-        android:textSize="14sp"
-        android:textColor="#666666"
-        android:layout_marginBottom="12dp"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content" />
-
-    <!-- Input fields -->
-    <EditText
-        android:id="@+id/emailEditText"
-        android:hint="Email Address"
-        android:inputType="textEmailAddress"
+    <LinearLayout
+        android:orientation="vertical"
+        android:gravity="center_horizontal"
+        android:padding="24dp"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:background="@android:drawable/edit_text"
-        android:padding="10dp"
-        android:layout_marginBottom="10dp" />
+        android:layout_height="wrap_content">
 
-    <EditText
-        android:id="@+id/passwordEditText"
-        android:hint="Password"
-        android:inputType="textPassword"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:background="@android:drawable/edit_text"
-        android:padding="10dp"
-        android:layout_marginBottom="10dp" />
+        <!-- App Logo -->
+        <ImageView
+            android:id="@+id/logoImageView"
+            android:layout_width="111dp"
+            android:layout_height="80dp"
+            android:layout_marginTop="24dp"
+            android:layout_marginBottom="8dp"
+            android:src="@drawable/zarguard" />
 
-    <EditText
-        android:id="@+id/usernameEditText"
-        android:hint="Username"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:background="@android:drawable/edit_text"
-        android:padding="10dp"
-        android:layout_marginBottom="10dp" />
+        <!-- App Name -->
+        <TextView
+            android:text="ZAR Guard"
+            android:textSize="22sp"
+            android:textStyle="bold"
+            android:textColor="#000000"
+            android:layout_marginBottom="16dp"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content" />
 
-    <!-- Remember Me Checkbox -->
-    <CheckBox
-        android:id="@+id/rememberMeCheckbox"
-        android:text="Remember Me"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginBottom="12dp" />
+        <!-- Main Heading -->
+        <TextView
+            android:text="Safe money through ZAR Guard"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:textColor="#333333"
+            android:layout_marginBottom="12dp"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content" />
 
-    <!-- Sign Up Button -->
-    <Button
-        android:id="@+id/signUpButton"
-        android:text="Sign Up"
-        android:backgroundTint="#00A86B"
-        android:textColor="#FFFFFF"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginBottom="12dp" />
+        <!-- Create an Account -->
+        <TextView
+            android:text="Create an account"
+            android:textSize="14sp"
+            android:textColor="#666666"
+            android:layout_marginBottom="12dp"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content" />
 
-    <!-- Divider Text -->
-    <TextView
-        android:text="Or With"
-        android:textSize="14sp"
-        android:textColor="#666666"
-        android:gravity="center"
-        android:layout_marginTop="8dp"
-        android:layout_marginBottom="8dp"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content" />
+        <!-- Input fields -->
+        <EditText
+            android:id="@+id/emailEditText"
+            android:hint="Email Address"
+            android:inputType="textEmailAddress"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@android:drawable/edit_text"
+            android:padding="10dp"
+            android:layout_marginBottom="10dp" />
 
-    <!-- Google Sign-In Button -->
-    <Button
-        android:id="@+id/googleSignInButton"
-        android:layout_width="match_parent"
-        android:layout_height="96dp"
-        android:background="#FFFFFF"
-        android:drawableLeft="@drawable/google"
-        android:elevation="2dp"
-        android:padding="10dp"
-        android:text="Sign up with Google"
-        android:textColor="#000000"
-        android:textSize="14sp" />
+        <EditText
+            android:id="@+id/passwordEditText"
+            android:hint="Password"
+            android:inputType="textPassword"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@android:drawable/edit_text"
+            android:padding="10dp"
+            android:layout_marginBottom="10dp" />
 
-</LinearLayout>
+        <EditText
+            android:id="@+id/usernameEditText"
+            android:hint="Username"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@android:drawable/edit_text"
+            android:padding="10dp"
+            android:layout_marginBottom="10dp" />
+
+        <!-- Remember Me Checkbox -->
+        <CheckBox
+            android:id="@+id/rememberMeCheckbox"
+            android:text="Remember Me"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp" />
+
+        <!-- Sign Up Button -->
+        <Button
+            android:id="@+id/signUpButton"
+            android:text="Sign Up"
+            android:backgroundTint="#00A86B"
+            android:textColor="#FFFFFF"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp" />
+
+        <!-- Already have account -->
+        <TextView
+           android:id="@+id/alreadyAccountTextView"
+            android:text="Already registered? Log in"
+            android:textColor="#0066CC"
+            android:textSize="14sp"
+            android:layout_marginBottom="16dp"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content" />
+
+        <!-- Divider Text -->
+        <TextView
+            android:text="Or sign up with"
+            android:textSize="14sp"
+            android:textColor="#666666"
+            android:gravity="center"
+            android:layout_marginTop="8dp"
+            android:layout_marginBottom="8dp"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
+
+        <!-- Google Sign-In Button -->
+        <Button
+            android:id="@+id/googleSignInButton"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:background="#FFFFFF"
+            android:drawableStart="@drawable/google"
+            android:elevation="2dp"
+            android:paddingStart="12dp"
+            android:gravity="start|center_vertical"
+            android:text="Continue with Google"
+            android:textColor="#000000"
+            android:textSize="14sp" />
+
+    </LinearLayout>
+</ScrollView>

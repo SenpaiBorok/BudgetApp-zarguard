@@ -4,6 +4,7 @@ import android.os.Bundle
 import android.view.View
 import android.widget.Button
 import android.widget.EditText
+import android.widget.TextView
 import android.widget.Toast
 import androidx.fragment.app.Fragment
 import com.google.firebase.auth.FirebaseAuth
@@ -25,6 +26,7 @@ class SignUpFragment : Fragment(R.layout.fragment_sign_up) {
         val usernameInput = view.findViewById<EditText>(R.id.usernameEditText)
         val signupButton = view.findViewById<Button>(R.id.signUpButton)
         val googleButton = view.findViewById<Button>(R.id.googleSignInButton)
+        val loginRedirectText = view.findViewById<TextView>(R.id.alreadyAccountTextView)
 
         signupButton.setOnClickListener {
             val email = emailInput.text.toString().trim()
@@ -56,7 +58,10 @@ class SignUpFragment : Fragment(R.layout.fragment_sign_up) {
 
         googleButton.setOnClickListener {
             Toast.makeText(context, "Google Sign-In not implemented yet", Toast.LENGTH_SHORT).show()
-            // (I'll show you real Google SignIn next if you want!)
+
+        }
+        loginRedirectText.setOnClickListener {
+            (activity as MainActivity).loadFragment(LoginFragment())
         }
     }
 }

@@ -23,6 +23,11 @@ class LoginFragment : Fragment(R.layout.fragment_login) {
         val passwordInput = view.findViewById<EditText>(R.id.passwordEditText)
         val loginButton = view.findViewById<Button>(R.id.loginButton)
         val googleButton = view.findViewById<Button>(R.id.googleSignInButton)
+        val registerRedirectText = view.findViewById<TextView>(R.id.registerRedirectText)
+
+        registerRedirectText.setOnClickListener {
+            (activity as MainActivity).loadFragment(SignUpFragment())
+        }
 
         loginButton.setOnClickListener {
             val username = usernameInput.text.toString().trim()
@@ -51,12 +56,14 @@ class LoginFragment : Fragment(R.layout.fragment_login) {
             } else {
                 Toast.makeText(context, "Please fill all fields", Toast.LENGTH_SHORT).show()
             }
+
         }
 
         googleButton.setOnClickListener {
             Toast.makeText(context, "Google Sign-In coming next!", Toast.LENGTH_SHORT).show()
-            // I'll show you Google login code next if you want!
+
         }
+
     }
 
     private fun loginWithEmail(email: String, password: String) {

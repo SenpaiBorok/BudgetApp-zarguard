@@ -26,10 +26,10 @@ class MainActivity : AppCompatActivity() {
             val currentUser: FirebaseUser? = firebaseAuth.currentUser
             if (currentUser != null) {
                 Log.d("MainActivity", "AuthState: User is signed in (UID: ${currentUser.uid})")
-                loadFragment(DashboardFragment())
+                // SplashFragment handles this
             } else {
                 Log.d("MainActivity", "AuthState: User is signed out")
-                loadFragment(SignUpFragment())
+                // SplashFragment handles this
             }
         }
 
@@ -45,7 +45,6 @@ class MainActivity : AppCompatActivity() {
             true
         }
 
-        // Listen for fragment changes to show/hide BottomNav
         supportFragmentManager.addOnBackStackChangedListener {
             val currentFragment = supportFragmentManager.findFragmentById(R.id.frameLayout)
             if (currentFragment != null) {
@@ -54,14 +53,8 @@ class MainActivity : AppCompatActivity() {
         }
 
         if (savedInstanceState == null) {
-            val currentUser = auth.currentUser
-            if (currentUser != null) {
-                Log.d("MainActivity", "onCreate: Initial check - User is signed in (UID: ${currentUser.uid})")
-                // loadFragment(DashboardFragment()) // Listener will handle this onStart
-            } else {
-                Log.d("MainActivity", "onCreate: Initial check - User is signed out")
-                loadFragment(SignUpFragment())
-            }
+            //  Always show splash first — it will decide where to go next
+            loadFragment(SplashFragment())
         }
     }
 
@@ -101,11 +94,22 @@ class MainActivity : AppCompatActivity() {
     private fun showMorePopup() {
         val popup = PopupMenu(this, bottomNav)
         popup.menuInflater.inflate(R.menu.more_menu, popup.menu)
+
         popup.setOnMenuItemClickListener { item ->
             when (item.itemId) {
+                R.id.menu_settings -> {
+                    loadFragment(DashboardFragment())
+                    true
+                }
+                R.id.menu_logout -> {
+                    auth.signOut()
+                    loadFragment(SplashFragment())
+                    true
+                }
                 else -> false
             }
         }
+
         popup.show()
     }
 }
