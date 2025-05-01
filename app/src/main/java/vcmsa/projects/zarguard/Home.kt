@@ -24,7 +24,7 @@ class Home : Fragment(R.layout.fragment_home) {
 
         val uid = auth.currentUser?.uid ?: return
 
-        // Example: Count number of expenses
+
         database.child("expenses").child(uid)
             .addListenerForSingleValueEvent(object : ValueEventListener {
                 override fun onDataChange(snapshot: DataSnapshot) {

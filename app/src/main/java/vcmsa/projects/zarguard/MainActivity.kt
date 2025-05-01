@@ -26,10 +26,10 @@ class MainActivity : AppCompatActivity() {
             val currentUser: FirebaseUser? = firebaseAuth.currentUser
             if (currentUser != null) {
                 Log.d("MainActivity", "AuthState: User is signed in (UID: ${currentUser.uid})")
-                // SplashFragment handles this
+
             } else {
                 Log.d("MainActivity", "AuthState: User is signed out")
-                // SplashFragment handles this
+
             }
         }
 
@@ -37,6 +37,7 @@ class MainActivity : AppCompatActivity() {
             when (item.itemId) {
                 R.id.navigation_home -> loadFragment(DashboardFragment())
                 R.id.navigation_add_expense -> loadFragment(AddExpenseFragment())
+                R.id.navigation_categories -> loadFragment(CategoryManagerFragment())
                 R.id.navigation_more -> {
                     showMorePopup()
                     return@setOnItemSelectedListener false
@@ -53,7 +54,7 @@ class MainActivity : AppCompatActivity() {
         }
 
         if (savedInstanceState == null) {
-            //  Always show splash first — it will decide where to go next
+
             loadFragment(SplashFragment())
         }
     }

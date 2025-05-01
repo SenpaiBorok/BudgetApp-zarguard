@@ -129,7 +129,7 @@ class DashboardFragment : Fragment(R.layout.fragment_dashboard) {
         val uid = currentUser.uid
 
         val budgetAmount = budgetEditText.text.toString().trim().toDoubleOrNull()
-        if (budgetAmount == null) {
+        if (budgetAmount == null || budgetAmount <= 0) {
             Toast.makeText(context, "Please enter a valid budget", Toast.LENGTH_SHORT).show()
             return
         }
@@ -137,6 +137,12 @@ class DashboardFragment : Fragment(R.layout.fragment_dashboard) {
         val categories = getCategoriesFromInput()
         if (categories.isEmpty()) {
             Toast.makeText(context, "Please add at least one category", Toast.LENGTH_SHORT).show()
+            return
+        }
+
+        val totalCategoryLimit = categories.values.sum()
+        if (totalCategoryLimit > budgetAmount) {
+            Toast.makeText(context, "Total category limits (R$totalCategoryLimit) exceed your budget (R$budgetAmount)", Toast.LENGTH_LONG).show()
             return
         }
 
@@ -151,6 +157,7 @@ class DashboardFragment : Fragment(R.layout.fragment_dashboard) {
                 Toast.makeText(context, "Save failed: ${error.message}", Toast.LENGTH_SHORT).show()
             }
     }
+
 
     private fun getCategoriesFromInput(): Map<String, Double> {
         val categories = mutableMapOf<String, Double>()
