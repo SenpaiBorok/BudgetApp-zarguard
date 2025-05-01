@@ -37,7 +37,7 @@ class DashboardFragment : Fragment(R.layout.fragment_dashboard) {
 
         val currentUser = auth.currentUser
         if (currentUser != null) {
-            loadUserData(currentUser.uid)
+            checkSetupStatus(currentUser.uid)
         }
 
         addCategoryButton.setOnClickListener {
@@ -49,26 +49,23 @@ class DashboardFragment : Fragment(R.layout.fragment_dashboard) {
         }
 
         skipButton.setOnClickListener {
-            goToHome()
+            markSetupComplete()
         }
     }
 
-    private fun loadUserData(uid: String) {
+    private fun checkSetupStatus(uid: String) {
         database.child(uid).addListenerForSingleValueEvent(object : ValueEventListener {
             override fun onDataChange(snapshot: DataSnapshot) {
-                val hasBudget = snapshot.hasChild("budget")
-                val hasCategories = snapshot.hasChild("categories")
-
-                if (!hasBudget || !hasCategories) {
-                    showBudgetSetup()
-                } else {
+                val hasSetup = snapshot.child("hasCompletedSetup").getValue(Boolean::class.java) ?: false
+                if (hasSetup) {
                     goToHome()
+                } else {
+                    showBudgetSetup()
                 }
             }
 
             override fun onCancelled(error: DatabaseError) {
                 Log.e("DashboardFragment", "Database error: ${error.message}")
-                Toast.makeText(context, "Database error: ${error.message}", Toast.LENGTH_SHORT).show()
                 goToHome()
             }
         })
@@ -76,7 +73,6 @@ class DashboardFragment : Fragment(R.layout.fragment_dashboard) {
 
     private fun showBudgetSetup() {
         greetingTextView.text = "Welcome New User! Set up your budget"
-
         budgetEditText.visibility = View.VISIBLE
         categoriesLayout.visibility = View.VISIBLE
         addCategoryButton.visibility = View.VISIBLE
@@ -84,8 +80,14 @@ class DashboardFragment : Fragment(R.layout.fragment_dashboard) {
         skipButton.visibility = View.VISIBLE
     }
 
+    private fun markSetupComplete() {
+        val uid = auth.currentUser?.uid ?: return
+        database.child(uid).child("hasCompletedSetup").setValue(true)
+        goToHome()
+    }
+
     private fun goToHome() {
-        (activity as MainActivity).loadFragment(expense_list())
+        (activity as? MainActivity)?.loadFragment(expense_list())
     }
 
     private fun addCategoryInputView() {
@@ -109,7 +111,7 @@ class DashboardFragment : Fragment(R.layout.fragment_dashboard) {
 
         val limitEditText = EditText(requireContext()).apply {
             hint = "Limit Amount"
-            inputType = android.text.InputType.TYPE_NUMBER_FLAG_DECIMAL
+            inputType = android.text.InputType.TYPE_CLASS_NUMBER or android.text.InputType.TYPE_NUMBER_FLAG_DECIMAL
             layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f).apply {
                 setMargins(8, 0, 0, 0)
             }
@@ -149,6 +151,7 @@ class DashboardFragment : Fragment(R.layout.fragment_dashboard) {
         val userRef = database.child(uid)
         userRef.child("budget").setValue(budgetAmount)
         userRef.child("categories").setValue(categories)
+        userRef.child("hasCompletedSetup").setValue(true)
             .addOnSuccessListener {
                 Toast.makeText(context, "Budget and Categories saved!", Toast.LENGTH_SHORT).show()
                 goToHome()
@@ -157,7 +160,6 @@ class DashboardFragment : Fragment(R.layout.fragment_dashboard) {
                 Toast.makeText(context, "Save failed: ${error.message}", Toast.LENGTH_SHORT).show()
             }
     }
-
 
     private fun getCategoriesFromInput(): Map<String, Double> {
         val categories = mutableMapOf<String, Double>()

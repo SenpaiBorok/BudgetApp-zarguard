@@ -1,5 +1,8 @@
 package vcmsa.projects.zarguard
 
+import ExpenseItem
+import android.app.AlertDialog
+import android.graphics.BitmapFactory
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -8,42 +11,58 @@ import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
 
-data class ExpenseItem(
-    val merchant: String,
-    val amount: Double,
-    val date: String,
-    val imageUrl: String? = null
-)
-
-class ExpenseItemAdapter(private val items: List<ExpenseItem>) :
+class ExpenseItemAdapter(private val expenseList: List<ExpenseItem>) :
     RecyclerView.Adapter<ExpenseItemAdapter.ExpenseViewHolder>() {
 
     inner class ExpenseViewHolder(view: View) : RecyclerView.ViewHolder(view) {
-        val merchantText: TextView = view.findViewById(R.id.merchantText)
-        val amountText: TextView = view.findViewById(R.id.amountText)
-        val dateText: TextView = view.findViewById(R.id.dateText)
-        val receiptImage: ImageView = view.findViewById(R.id.receiptImage)
+        val merchantText: TextView = view.findViewById(R.id.merchantTextView)
+        val amountText: TextView = view.findViewById(R.id.amountTextView)
+        val dateText: TextView = view.findViewById(R.id.dateTextView)
+        val receiptImage: ImageView = view.findViewById(R.id.receiptImageView)
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ExpenseViewHolder {
-        val view = LayoutInflater.from(parent.context).inflate(R.layout.item_expense, parent, false)
+        val view = LayoutInflater.from(parent.context)
+            .inflate(R.layout.item_expense, parent, false)
         return ExpenseViewHolder(view)
     }
 
     override fun onBindViewHolder(holder: ExpenseViewHolder, position: Int) {
-        val item = items[position]
+        val item = expenseList[position]
         holder.merchantText.text = item.merchant
-        holder.amountText.text = "Amount: R%.2f".format(item.amount)
+        holder.amountText.text = "R%.2f".format(item.amount)
         holder.dateText.text = item.date
 
-        if (!item.imageUrl.isNullOrEmpty()) {
-            Glide.with(holder.itemView.context)
-                .load(item.imageUrl)
-                .into(holder.receiptImage)
+        if (!item.localImagePath.isNullOrEmpty()) {
+            val bitmap = BitmapFactory.decodeFile(item.localImagePath)
+            holder.receiptImage.setImageBitmap(bitmap)
+            holder.receiptImage.visibility = View.VISIBLE
+
+            // 👇 Handle click to enlarge
+            holder.receiptImage.setOnClickListener {
+                showImagePopup(holder.itemView, item.localImagePath!!)
+            }
         } else {
-            holder.receiptImage.setImageResource(R.drawable.placeholder)
+            holder.receiptImage.visibility = View.GONE
         }
     }
 
-    override fun getItemCount() = items.size
+    override fun getItemCount(): Int = expenseList.size
+
+    // Popup to enlarge image
+    private fun showImagePopup(view: View, imagePath: String) {
+        val context = view.context
+        val imageView = ImageView(context).apply {
+            val bitmap = BitmapFactory.decodeFile(imagePath)
+            setImageBitmap(bitmap)
+            adjustViewBounds = true
+            setPadding(24, 24, 24, 24)
+        }
+
+        AlertDialog.Builder(context)
+            .setView(imageView)
+            .setPositiveButton("Close") { dialog, _ -> dialog.dismiss() }
+            .create()
+            .show()
+    }
 }

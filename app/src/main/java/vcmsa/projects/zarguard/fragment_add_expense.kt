@@ -170,37 +170,25 @@ class AddExpenseFragment : Fragment(R.layout.fragment_add_expense) {
             "category" to category
         )
 
+        // Save image locally and store the path
         if (selectedImageUri != null) {
-            val imageRef = storage.reference.child("receipts/${newExpenseRef.key}.jpg")
-            imageRef.putFile(selectedImageUri!!)
-                .addOnSuccessListener {
-                    imageRef.downloadUrl.addOnSuccessListener { uri ->
-                        expenseData["imageUrl"] = uri.toString()
-                        newExpenseRef.setValue(expenseData)
-                            .addOnSuccessListener {
-                                Toast.makeText(context, "Expense Saved!", Toast.LENGTH_SHORT).show()
-                                resetForm()
-                            }
-                            .addOnFailureListener {
-                                Toast.makeText(context, "Failed to save expense", Toast.LENGTH_SHORT).show()
-                            }
-                    }
-                }
-                .addOnFailureListener {
-                    Toast.makeText(context, "Image upload failed", Toast.LENGTH_SHORT).show()
-                }
-        } else {
-            newExpenseRef.setValue(expenseData)
-                .addOnSuccessListener {
-                    Toast.makeText(context, "Expense Saved!", Toast.LENGTH_SHORT).show()
-                    resetForm()
-                }
-                .addOnFailureListener {
-                    Toast.makeText(context, "Failed to save expense", Toast.LENGTH_SHORT).show()
-                }
+            val savedPath = saveImageToInternalStorage(selectedImageUri!!)
+            if (savedPath != null) {
+                expenseData["localImagePath"] = savedPath
+            } else {
+                Toast.makeText(context, "Failed to save image locally", Toast.LENGTH_SHORT).show()
+            }
         }
-    }
 
+        newExpenseRef.setValue(expenseData)
+            .addOnSuccessListener {
+                Toast.makeText(context, "Expense Saved!", Toast.LENGTH_SHORT).show()
+                resetForm()
+            }
+            .addOnFailureListener {
+                Toast.makeText(context, "Failed to save expense", Toast.LENGTH_SHORT).show()
+            }
+    }
 
     private fun resetForm() {
         merchantEditText.text.clear()

@@ -19,6 +19,7 @@ import java.util.Locale
 
 class expense_list : Fragment(R.layout.fragment_expense_list) {
 
+    private lateinit var budgetText: TextView
     private lateinit var auth: FirebaseAuth
     private lateinit var database: DatabaseReference
     private lateinit var categoryRecycler: RecyclerView
@@ -35,8 +36,21 @@ class expense_list : Fragment(R.layout.fragment_expense_list) {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+        budgetText = view.findViewById(R.id.monthlyBudgetText)
         auth = FirebaseAuth.getInstance()
         database = FirebaseDatabase.getInstance().getReference("users")
+
+        val uid = auth.currentUser?.uid ?: return
+        database.child(uid).child("budget").get().addOnSuccessListener { snapshot ->
+            val budget = snapshot.getValue(Double::class.java)
+            if (budget != null) {
+                budgetText.text = "Monthly Budget: R%.2f".format(budget)
+            } else {
+                budgetText.text = "Monthly Budget: Not Set"
+            }
+        }.addOnFailureListener {
+            budgetText.text = "Failed to load budget"
+        }
 
         categoryRecycler = view.findViewById(R.id.categoryRecyclerView)
         totalExpensesText = view.findViewById(R.id.totalExpensesText)

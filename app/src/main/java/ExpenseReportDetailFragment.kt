@@ -1,5 +1,6 @@
 package vcmsa.projects.zarguard
 
+import ExpenseItem
 import android.app.DatePickerDialog
 import android.os.Bundle
 import android.view.View
@@ -101,9 +102,9 @@ class ExpenseReportDetailFragment : Fragment(R.layout.fragment_expense_report_de
 
                         val merchant = expense.child("merchant").getValue(String::class.java) ?: ""
                         val amount = expense.child("amount").getValue(Double::class.java) ?: 0.0
-                        val imageUrl = expense.child("imageUrl").getValue(String::class.java)
+                        val imagePath = expense.child("localImagePath").getValue(String::class.java)
 
-                        expenseList.add(ExpenseItem(merchant, amount, date, imageUrl))
+                        expenseList.add(ExpenseItem(merchant, amount, date, imagePath))
                         total += amount
                     }
 

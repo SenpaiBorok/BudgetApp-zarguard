@@ -8,18 +8,18 @@
 
     <item
         android:id="@+id/navigation_add_expense"
-        android:icon="@drawable/home"
+        android:icon="@drawable/add"
         android:title="Add" />
 
     <item
         android:id="@+id/navigation_categories"
-        android:icon="@drawable/home"
+        android:icon="@drawable/more_add"
         android:title="Categories" />
 
 
     <item
         android:id="@+id/navigation_more"
-        android:icon="@drawable/home"
+        android:icon="@drawable/menu"
         android:title="More" />
 
 </menu>
