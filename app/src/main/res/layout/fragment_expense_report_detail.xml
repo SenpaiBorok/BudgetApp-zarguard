@@ -17,12 +17,20 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content" />
 
+    <EditText
+        android:id="@+id/filterDateEditText"
+        android:hint="Select date to filter (dd/MM/yyyy)"
+        android:focusable="false"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content" />
+
     <!-- List of expenses -->
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/expenseRecycler"
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1" />
+
 
     <!-- Total -->
     <TextView

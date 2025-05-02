@@ -16,6 +16,7 @@ class CategoryAdapter(
     inner class CategoryViewHolder(view: View) : RecyclerView.ViewHolder(view) {
         val nameText: TextView = view.findViewById(R.id.categoryNameText)
         val amountText: TextView = view.findViewById(R.id.categoryAmountText)
+        val remainingText: TextView = view.findViewById(R.id.remainingText)
 
         init {
             view.setOnClickListener {
@@ -36,8 +37,10 @@ class CategoryAdapter(
     override fun onBindViewHolder(holder: CategoryViewHolder, position: Int) {
         val category = categories[position]
         holder.nameText.text = category.name
-        holder.amountText.text = "R%.2f / R%.2f".format(category.totalSpent, category.limit)
+        holder.amountText.text = "Spent: R%.2f".format(category.totalSpent)
+        holder.remainingText.text = "Remaining: R%.2f".format(category.remaining)
 
+        // If the user exceeds the budget, set the color to red
         if (category.totalSpent > category.limit) {
             holder.amountText.setTextColor(Color.RED)
         } else {

@@ -24,25 +24,30 @@ class MainActivity : AppCompatActivity() {
 
         authStateListener = FirebaseAuth.AuthStateListener { firebaseAuth ->
             val currentUser: FirebaseUser? = firebaseAuth.currentUser
-            if (currentUser != null) {
-                Log.d("MainActivity", "AuthState: User is signed in (UID: ${currentUser.uid})")
-                // SplashFragment handles this
-            } else {
-                Log.d("MainActivity", "AuthState: User is signed out")
-                // SplashFragment handles this
-            }
+            Log.d("MainActivity", "AuthState: ${if (currentUser != null) "signed in" else "signed out"}")
+            // SplashFragment will handle what to do
         }
 
         bottomNav.setOnItemSelectedListener { item ->
             when (item.itemId) {
-                R.id.navigation_home -> loadFragment(DashboardFragment())
-                R.id.navigation_add_expense -> loadFragment(AddExpenseFragment())
+                R.id.navigation_home -> {
+                    loadFragment(expense_list()) // goes to expenselist screen not Dashboard
+                    true
+                }
+                R.id.navigation_add_expense -> {
+                    loadFragment(AddExpenseFragment())
+                    true
+                }
+                R.id.navigation_categories -> {
+                    loadFragment(CategoryManagerFragment())
+                    true
+                }
                 R.id.navigation_more -> {
                     showMorePopup()
-                    return@setOnItemSelectedListener false
+                    false
                 }
+                else -> false
             }
-            true
         }
 
         supportFragmentManager.addOnBackStackChangedListener {
@@ -53,23 +58,18 @@ class MainActivity : AppCompatActivity() {
         }
 
         if (savedInstanceState == null) {
-            //  Always show splash first — it will decide where to go next
-            loadFragment(SplashFragment())
+            loadFragment(SplashFragment()) // Always start with splash
         }
     }
 
     override fun onStart() {
         super.onStart()
-        Log.d("MainActivity", "onStart() called")
         auth.addAuthStateListener(authStateListener!!)
     }
 
     override fun onStop() {
         super.onStop()
-        Log.d("MainActivity", "onStop() called")
-        if (authStateListener != null) {
-            auth.removeAuthStateListener(authStateListener!!)
-        }
+        auth.removeAuthStateListener(authStateListener!!)
     }
 
     fun loadFragment(fragment: Fragment) {
@@ -82,23 +82,18 @@ class MainActivity : AppCompatActivity() {
 
     private fun setBottomNavVisibility(fragment: Fragment) {
         when (fragment) {
-            is SplashFragment, is LoginFragment, is SignUpFragment -> {
-                bottomNav.visibility = View.GONE
-            }
-            else -> {
-                bottomNav.visibility = View.VISIBLE
-            }
+            is SplashFragment, is LoginFragment, is SignUpFragment -> bottomNav.visibility = View.GONE
+            else -> bottomNav.visibility = View.VISIBLE
         }
     }
 
     private fun showMorePopup() {
         val popup = PopupMenu(this, bottomNav)
         popup.menuInflater.inflate(R.menu.more_menu, popup.menu)
-
         popup.setOnMenuItemClickListener { item ->
             when (item.itemId) {
                 R.id.menu_settings -> {
-                    loadFragment(DashboardFragment())
+                    loadFragment(settings())
                     true
                 }
                 R.id.menu_logout -> {
@@ -109,7 +104,6 @@ class MainActivity : AppCompatActivity() {
                 else -> false
             }
         }
-
         popup.show()
     }
 }

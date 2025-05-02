@@ -6,10 +6,20 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent">
 
-    <!-- Page Title -->
+    <TextView
+        android:id="@+id/monthlyBudgetText"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Monthly Budget: R0.00"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        android:textColor="#000000"
+        android:layout_marginBottom="16dp" />
+
+
     <TextView
         android:id="@+id/reportTitleText"
-        android:text="Categories Report"
+        android:text="Categories Report and Filter"
         android:textStyle="bold"
         android:textSize="22sp"
         android:textColor="#000000"
@@ -17,12 +27,37 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content" />
 
+    <!-- Date Pickers -->
+    <EditText
+        android:id="@+id/fromDateEditText"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="From Date (dd/MM/yyyy)"
+        android:focusable="false" />
+
+    <EditText
+        android:id="@+id/toDateEditText"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="To Date (dd/MM/yyyy)"
+        android:focusable="false"
+        android:layout_marginTop="8dp" />
+
+    <!-- Apply Filter Button -->
+    <Button
+        android:id="@+id/applyFilterButton"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Apply Filter"
+        android:layout_marginTop="12dp" />
+
     <!-- Category List -->
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/categoryRecyclerView"
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"
+        android:paddingTop="16dp"
         android:paddingBottom="12dp" />
 
     <!-- Total Amount -->
@@ -36,36 +71,4 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content" />
 
-    <!-- Buttons Row -->
-    <LinearLayout
-        android:orientation="horizontal"
-        android:layout_marginTop="16dp"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content">
-
-        <Button
-            android:id="@+id/addExpenseButton"
-            android:text="Add Expense"
-            android:layout_weight="1"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content" />
-
-        <Button
-            android:id="@+id/saveButton"
-            android:text="Save"
-            android:layout_weight="1"
-            android:layout_marginStart="8dp"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content" />
-    </LinearLayout>
-
-    <!-- Submit Button -->
-    <Button
-        android:id="@+id/submitExpenseReportButton"
-        android:text="Submit Expense Report"
-        android:textColor="#FFFFFF"
-        android:backgroundTint="#0066CC"
-        android:layout_marginTop="12dp"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content" />
 </LinearLayout>

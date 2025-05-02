@@ -1,5 +1,8 @@
 data class CategorySummary(
     val name: String,
     val limit: Double,
-    var totalSpent: Double
-)
+    val totalSpent: Double
+) {
+    val remaining: Double
+        get() = limit - totalSpent
+}

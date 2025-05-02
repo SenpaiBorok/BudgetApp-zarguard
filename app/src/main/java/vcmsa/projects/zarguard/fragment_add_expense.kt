@@ -13,11 +13,13 @@ import android.widget.*
 import androidx.fragment.app.Fragment
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.database.FirebaseDatabase
+import com.google.firebase.storage.FirebaseStorage
 import java.io.File
 import java.io.FileOutputStream
 import java.io.InputStream
 import java.util.*
 
+@Suppress("DEPRECATION")
 class AddExpenseFragment : Fragment(R.layout.fragment_add_expense) {
 
     private lateinit var merchantEditText: EditText
@@ -27,10 +29,12 @@ class AddExpenseFragment : Fragment(R.layout.fragment_add_expense) {
     private lateinit var categorySpinner: Spinner
     private lateinit var uploadGalleryButton: Button
     private lateinit var saveExpenseButton: Button
+    private lateinit var storage: FirebaseStorage
 
     private var selectedImagePath: String? = null
     private lateinit var auth: FirebaseAuth
     private val PICK_IMAGE_REQUEST = 1
+    private var selectedImageUri: Uri? = null
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
@@ -44,6 +48,8 @@ class AddExpenseFragment : Fragment(R.layout.fragment_add_expense) {
         saveExpenseButton = view.findViewById(R.id.saveExpenseButton)
 
         auth = FirebaseAuth.getInstance()
+        storage = FirebaseStorage.getInstance()
+
 
         setupDatePicker()
         loadCategories()
@@ -104,13 +110,11 @@ class AddExpenseFragment : Fragment(R.layout.fragment_add_expense) {
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
         if (requestCode == PICK_IMAGE_REQUEST && resultCode == Activity.RESULT_OK && data != null) {
-            val imageUri = data.data
-            if (imageUri != null) {
-                selectedImagePath = saveImageToInternalStorage(imageUri)
-                Toast.makeText(context, "Image uploaded successfully", Toast.LENGTH_SHORT).show()
-            }
+            selectedImageUri = data.data
+            Toast.makeText(context, "Image selected", Toast.LENGTH_SHORT).show()
         }
     }
+
 
     private fun saveImageToInternalStorage(uri: Uri): String? {
         return try {
@@ -166,8 +170,14 @@ class AddExpenseFragment : Fragment(R.layout.fragment_add_expense) {
             "category" to category
         )
 
-        if (!selectedImagePath.isNullOrEmpty()) {
-            expenseData["receiptPath"] = selectedImagePath!!
+        // Save image locally and store the path
+        if (selectedImageUri != null) {
+            val savedPath = saveImageToInternalStorage(selectedImageUri!!)
+            if (savedPath != null) {
+                expenseData["localImagePath"] = savedPath
+            } else {
+                Toast.makeText(context, "Failed to save image locally", Toast.LENGTH_SHORT).show()
+            }
         }
 
         newExpenseRef.setValue(expenseData)
@@ -175,8 +185,8 @@ class AddExpenseFragment : Fragment(R.layout.fragment_add_expense) {
                 Toast.makeText(context, "Expense Saved!", Toast.LENGTH_SHORT).show()
                 resetForm()
             }
-            .addOnFailureListener { error ->
-                Toast.makeText(context, "Failed to save expense: ${error.message}", Toast.LENGTH_SHORT).show()
+            .addOnFailureListener {
+                Toast.makeText(context, "Failed to save expense", Toast.LENGTH_SHORT).show()
             }
     }
 
